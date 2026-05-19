@@ -3,22 +3,136 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>PLog</title>
+  <title>PLog – Interativa Fibra</title>
   <link rel="stylesheet" href="/static/style.css">
 </head>
 <body class="body_index">
+
+  <!-- Matrix rain canvas -->
+  <canvas id="matrix-canvas" aria-hidden="true"></canvas>
+
+  <!-- Scanlines CRT overlay -->
+  <div class="scanline-overlay" aria-hidden="true"></div>
+
+  <!-- Fiber optical traveling lines -->
+  <div class="fiber-lines" id="fiberLines" aria-hidden="true"></div>
+
   <header class="site_header_index">
-    <ul>
-      <li><a href="/index.html">Pagina Inicial</a></li>
-      <li><a href="/plog.html">Acesso o PLog</a></li>
-    </ul>
+    <div class="brand">
+      <img src="/static/img/logo.png" alt="PLog" class="brand-logo">
+      <span class="brand-text">INTERATIVA <em>FIBRA</em></span>
+    </div>
+    <nav>
+      <ul>
+        <li><a href="/index.html">./inicio</a></li>
+        <li><a href="/plog.html">./plog</a></li>
+      </ul>
+    </nav>
   </header>
+
   <main class="main_index">
-    <img src="/static/img/logo.png" alt='logoplog' class="logo_index">
+    <div class="index-card">
+
+      <!-- Logo + rotating rings -->
+      <div class="index-logo-wrap" role="img" aria-label="Logo Interativa Fibra">
+        <div class="index-ring" aria-hidden="true"></div>
+        <div class="index-ring" aria-hidden="true"></div>
+        <div class="index-ring" aria-hidden="true"></div>
+        <img src="/static/img/logo.png" alt="Interativa Fibra" class="logo_index">
+      </div>
+
+      <p class="index-title">Interativa Fibra</p>
+      <p class="index-subtitle">Sistema de Análise de Logs de Acesso</p>
+      <p class="index-version">v2.0 &nbsp;·&nbsp; NDJSON Streaming &nbsp;·&nbsp; <span>_</span></p>
+
+      <a href="/plog.html" class="index-cta">
+        ./iniciar plog
+        <span class="index-cta-arrow">→</span>
+      </a>
+    </div>
   </main>
+
   <footer id="rodape_index">
-    <h3>©2025 Interativa Fibra & Energia Ltda.<span id="span_rodape"> Todos os direitos reservados. CNPJ 38.174.307/0001-81</span></h3>
+    <h3>
+      ©2025 Interativa Fibra &amp; Energia Ltda.
+      <span id="span_rodape">&nbsp;·&nbsp; Todos os direitos reservados &nbsp;·&nbsp; CNPJ 38.174.307/0001-81</span>
+    </h3>
   </footer>
+
   <script src="/static/script.js"></script>
+
+  <script>
+    /* ── Matrix Rain ───────────────────────── */
+    (function () {
+      const canvas = document.getElementById('matrix-canvas');
+      const ctx    = canvas.getContext('2d');
+      const chars  = '01アイウエオカキクケコサシスセソタチツテト[]{}/<>ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+      const fontSize = 13;
+      let cols, drops;
+
+      function resize() {
+        canvas.width  = window.innerWidth;
+        canvas.height = window.innerHeight;
+        cols  = Math.floor(canvas.width / fontSize);
+        drops = Array.from({ length: cols }, () => Math.random() * -80);
+      }
+
+      resize();
+      window.addEventListener('resize', resize);
+
+      function draw() {
+        ctx.fillStyle = 'rgba(2, 11, 21, 0.055)';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        for (let i = 0; i < drops.length; i++) {
+          const r = Math.random();
+          if (r < 0.025) {
+            ctx.fillStyle = '#ff6200';          /* brand orange flash */
+          } else if (r < 0.06) {
+            ctx.fillStyle = 'rgba(0,200,255,0.7)'; /* cyan accent */
+          } else {
+            const alpha = 0.25 + Math.random() * 0.55;
+            ctx.fillStyle = `rgba(0,128,255,${alpha})`; /* main blue */
+          }
+
+          ctx.font = `${fontSize}px 'Share Tech Mono', monospace`;
+          ctx.fillText(
+            chars[Math.floor(Math.random() * chars.length)],
+            i * fontSize,
+            drops[i] * fontSize
+          );
+
+          if (drops[i] * fontSize > canvas.height && Math.random() > 0.972) {
+            drops[i] = 0;
+          }
+          drops[i]++;
+        }
+      }
+
+      setInterval(draw, 48);
+    })();
+
+    /* ── Fiber traveling lines ──────────────── */
+    (function () {
+      const container = document.getElementById('fiberLines');
+
+      function spawnLine() {
+        const line     = document.createElement('div');
+        const isOrange = Math.random() < 0.25;
+        line.className = 'fiber-line' + (isOrange ? ' orange' : '');
+        const top      = Math.random() * 100;
+        const width    = 80 + Math.random() * 280;
+        const dur      = 3.5 + Math.random() * 5.5;
+        const delay    = Math.random() * 2;
+        line.style.cssText =
+          `top:${top}vh; width:${width}px;` +
+          `animation-duration:${dur}s; animation-delay:${delay}s;`;
+        container.appendChild(line);
+        setTimeout(() => line.remove(), (dur + delay) * 1000 + 600);
+      }
+
+      setInterval(spawnLine, 350);
+    })();
+  </script>
 </body>
 </html>
