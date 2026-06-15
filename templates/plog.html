@@ -3,140 +3,76 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>PLog – Filtro de Logs</title>
+  <title>PLog</title>
   <link rel="stylesheet" href="/static/style.css">
 </head>
 <body class="body_plog">
-
-  <!-- ── HEADER ───────────────────────────── -->
   <header class="site_header">
-    <div class="header-left">
-      <img src="/static/img/logo.png" alt="Logo PLog" class="logo">
-      <span class="header-brand">P<em>LOG</em></span>
-      <div class="header-status" title="API online">
-        <div class="status-dot"></div>
-        <span>online</span>
-      </div>
-    </div>
-    <nav>
-      <ul>
-        <li><a href="/index.html">← inicio</a></li>
-      </ul>
-    </nav>
+    <img src="/static/img/logo.png" alt="Logo PLog" class="logo">
+    <ul>
+      <li><a href="/index.html">Página Inicial</a></li>
+    </ul>
   </header>
 
-  <!-- ── FILTER PANEL ─────────────────────── -->
-  <div class="filtros" role="search" aria-label="Filtros de log">
-
-    <div class="filtro-group">
-      <label for="pageSize">Linhas / página</label>
-      <div class="select-wrap">
-        <select id="pageSize" aria-label="Linhas por página">
-          <option value="50">50</option>
-          <option value="100" selected>100</option>
-          <option value="200">200</option>
-        </select>
-      </div>
-    </div>
-
-    <div class="filtro-group">
-      <label for="ip_rota">Origem (Rota)</label>
-      <div class="select-wrap">
-        <select id="ip_rota" aria-label="Selecione a origem">
-          <option value="">Carregando origens...</option>
-        </select>
-      </div>
-    </div>
-
-    <div class="filtro-group">
-      <label for="ip">IP NAT</label>
-      <input type="text" id="ip"
-             placeholder="Ex: 177.137.21.38"
-             autocomplete="off" spellcheck="false">
-    </div>
-
-    <div class="filtro-group">
-      <label for="porta">Porta NAT</label>
-      <input type="text" id="porta"
-             placeholder="Ex: 42857"
-             autocomplete="off" inputmode="numeric">
-    </div>
-
-    <div class="filtro-group">
-      <label for="keyword">Palavra-chave</label>
-      <input type="text" id="keyword"
-             placeholder="TCP, UDP, DESTINO..."
-             autocomplete="off">
-    </div>
-
-    <div class="filtro-group">
-      <label for="day">Data</label>
-      <input type="date" id="day">
-    </div>
-
-    <div class="filtro-group">
-      <label for="hour_from">Hora início</label>
-      <input type="time" id="hour_from">
-    </div>
-
-    <div class="filtro-group">
-      <label for="hour_to">Hora fim</label>
-      <input type="time" id="hour_to">
-    </div>
-
-    <div class="filtro-group filtro-actions">
-      <label>&nbsp;</label>
-      <button id="btnBuscar" type="button" aria-label="Executar busca">
-        ▶ BUSCAR
-      </button>
-      <button id="btnExport" type="button" aria-label="Exportar resultados em CSV">
-        ⬇ EXPORTAR
-      </button>
-    </div>
-
-  </div>
-
-  <!-- ── STATUS BAR ───────────────────────── -->
-  <div class="status-bar" role="status">
-    <span id="status" aria-live="polite">aguardando consulta...</span>
-    <span id="live-count">0 registros</span>
-  </div>
-
-  <!-- ── MAIN / TABLE ─────────────────────── -->
   <main>
-    <table id="tabelaLogs" aria-label="Resultado dos logs">
+    <div class="filtros">
+      <label for="pageSize">Linhas por página:</label>
+      <select id="pageSize">
+        <option value="50">50</option>
+        <option value="100" selected>100</option>
+        <option value="200">200</option>
+      </select>
+
+      <label for="ip_rota">Origem:</label>
+      <select id="ip_rota">
+        <option value="">Carregando origens...</option>
+      </select>
+
+      <label for="ip">IP (NAT): </label>
+      <input type="text" id="ip" placeholder="Ex: 177.137.21.38">
+
+      <label for="porta">Porta (NAT): </label>
+      <input type="text" id="porta" placeholder="Ex: 42857">
+
+      <label for="keyword">Chave: </label>
+      <input type="text" id="keyword" placeholder="Ex: TCP, UDP, DESTINO..">
+
+      <label for="day">Dia: </label>
+      <input type="date" id="day">
+
+      <label for="hour_from">Hora de: </label>
+      <input type="time" id="hour_from">
+
+      <label for="hour_to">Até: </label>
+      <input type="time" id="hour_to">
+
+      <button id="btnBuscar" type="button">Buscar</button>
+      <span id="status" aria-live="polite" style="margin-left: 10px;"></span>
+    </div>
+
+    <table id="tabelaLogs">
       <thead>
         <tr>
-          <th scope="col">Data / Hora</th>
-          <th scope="col">Protocolo</th>
-          <th scope="col">Origem</th>
-          <th scope="col">NAT</th>
-          <th scope="col">Destino</th>
-          <th scope="col">Destino Final</th>
+          <th>Data</th>
+          <th>Protocolo</th>
+          <th>Origem</th>
+          <th>NAT</th>
+          <th>Destino</th>
+          <th>Destino Final</th>
         </tr>
       </thead>
-      <tbody id="tabelaBody">
-        <tr>
-          <td colspan="6">
-            <div class="empty-state">
-              <div class="empty-icon">⬡</div>
-              <div>Nenhuma consulta realizada. Configure os filtros e clique em BUSCAR.</div>
-            </div>
-          </td>
-        </tr>
-      </tbody>
+      <tbody></tbody>
     </table>
 
-    <div id="pagination" role="navigation" aria-label="Paginação"></div>
+    <div id="pagination"></div>
   </main>
 
-  <!-- ── FOOTER ───────────────────────────── -->
   <footer id="rodape">
     <h3>
-      ©2025 Interativa Fibra &amp; Energia Ltda.
-      <span id="span_rodape">&nbsp;·&nbsp; CNPJ 38.174.307/0001-81</span>
+      ©2025 Interativa Fibra & Energia Ltda.
+      <span id="span_rodape">Todos os direitos reservados. CNPJ 38.174.307/0001-81</span>
     </h3>
-    <img src="/static/img/logointerativa.png" alt="Interativa Fibra" class="logointerativa">
+    <img src="/static/img/logointerativa.png" alt="Logo Interativa" class="logointerativa">
   </footer>
 
   <script src="/static/script.js"></script>
